@@ -45,6 +45,7 @@ export function createSession(store: GymStore, programme: Programme | null, pref
     startedAt: moment().format(),
     programmeId: programme?.id ?? null,
     programmeName: programme?.name ?? '',
+    type: programme?.type ?? 'resistance training',
     exercises,
     notes: '',
   };

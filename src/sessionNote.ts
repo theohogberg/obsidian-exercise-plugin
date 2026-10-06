@@ -22,7 +22,7 @@ export function buildSessionNote(store: GymStore, settings: GymPluginSettings, s
     `date: ${date}`,
     `start: ${dateTime(session.startedAt)}`,
     `end: ${dateTime(session.finishedAt ?? moment().format())}`,
-    'type: workout',
+    `type: ${session.type ?? 'resistance training'}`,
   ];
   if (session.programmeName) lines.push(`programme: ${JSON.stringify(session.programmeName)}`);
   lines.push(`muscles: [${muscles.join(', ')}]`, '---', '', `# ${title} — ${date}`, '');

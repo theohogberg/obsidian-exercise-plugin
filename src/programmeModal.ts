@@ -1,5 +1,5 @@
 import { App, Modal, Notice, Setting, setIcon } from 'obsidian';
-import { Programme, ProgrammeExercise } from './types';
+import { Programme, ProgrammeExercise, SESSION_TYPES, SessionType } from './types';
 import { GymStore } from './store';
 import { ExercisePickerModal } from './pickers';
 import { defaultProgrammeValues } from './session';
@@ -17,8 +17,8 @@ export class ProgrammeEditorModal extends Modal {
     this.onSave = onSave;
     // Edit a copy so Cancel leaves the stored programme untouched
     this.programme = programme
-      ? { id: programme.id, name: programme.name, exercises: programme.exercises.map(e => ({ ...e })) }
-      : { id: crypto.randomUUID(), name: '', exercises: [] };
+      ? { ...programme, exercises: programme.exercises.map(e => ({ ...e })) }
+      : { id: crypto.randomUUID(), name: '', type: 'resistance training', exercises: [] };
   }
 
   onOpen() {
@@ -30,6 +30,14 @@ export class ProgrammeEditorModal extends Modal {
     new Setting(contentEl).setName('Programme name')
     .addText(t => t.setValue(this.programme.name)
              .onChange(v => { this.programme.name = v; }));
+
+    new Setting(contentEl).setName('Type')
+    .setDesc('Written to the type property of the session notes')
+    .addDropdown(d => {
+      SESSION_TYPES.forEach(t => { d.addOption(t, t.charAt(0).toUpperCase() + t.slice(1)); });
+      d.setValue(this.programme.type ?? 'resistance training');
+      d.onChange(v => { this.programme.type = v as SessionType; });
+    });
 
     contentEl.createEl('p', {
       text: 'Sets and reps update to what you did each time you finish this programme.',

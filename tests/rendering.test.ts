@@ -97,8 +97,9 @@ it('session: cards prefilled from last time, Add set then the titled notes box; 
   expect(openModals.at(-1)).toBeInstanceOf(ExerciseInfoModal);
 });
 
-it('session: edits and Add set are saved as you go', async () => {
+it('session: edits and Add set are saved as you go; the type is chosen only in empty sessions', async () => {
   const { el, store } = await inSession();
+  expect(el.querySelector('.gym-session-type')).toBeNull(); // programme sessions take the programme's type
   const weight = el.querySelector<HTMLInputElement>('.gym-set-row:not(.gym-set-header) input[type="number"]')!;
   weight.value = '82.5';
   weight.dispatchEvent(new Event('change'));
@@ -107,6 +108,15 @@ it('session: edits and Add set are saved as you go', async () => {
   expect((await store.loadActiveSession())!.exercises[0]!.sets).toEqual([
     { weight: 82.5, reps: 8 }, { weight: 77.5, reps: 7 }, { weight: 77.5, reps: 7 },
   ]);
+
+  const empty = await setup();
+  await empty.store.saveActiveSession(createSession(empty.store, null, 'exercise'));
+  await empty.view.onOpen();
+  const type = empty.el.querySelector<HTMLSelectElement>('.gym-session-type select')!;
+  type.value = 'cardio';
+  type.dispatchEvent(new Event('change'));
+  await flush();
+  expect((await empty.store.loadActiveSession())!.type).toBe('cardio');
 });
 
 it('session: Finish workout writes and opens the note, then returns to the home menu', async () => {
@@ -180,7 +190,7 @@ it('info popup: images play in turn; Setup line and steps; hint when there are n
   expect(mine.contentEl.querySelector('.gym-media-empty')!.textContent).toContain('Add an image or GIF');
 });
 
-it('programme editor: rows line up with the header; ↓ reorders and Save stores the order', async () => {
+it('programme editor: rows line up with the header; ↓ reorders; type and order are saved', async () => {
   const { app, store } = await setup();
   const onSave = vi.fn();
   const modal = new ProgrammeEditorModal(app, store, store.getProgramme('push')!, onSave);
@@ -191,9 +201,14 @@ it('programme editor: rows line up with the header; ↓ reorders and Save stores
   expect([...rows[1]!.querySelectorAll<HTMLInputElement>('input')].map(i => i.value)).toEqual(['3', '8']);
 
   modal.contentEl.querySelectorAll<HTMLButtonElement>('[aria-label="Move down"]')[0]!.click();
+  const type = modal.contentEl.querySelector<HTMLSelectElement>('select.dropdown')!;
+  type.value = 'cardio';
+  type.dispatchEvent(new Event('change'));
   button(modal.contentEl, 'Save').click();
   await vi.waitFor(() => expect(onSave).toHaveBeenCalled());
   expect(store.getProgramme('push')!.exercises.map(e => e.exerciseId)).toEqual(['default-tricep-pushdown', 'default-bench-press']);
+  expect(store.getProgramme('push')!.type).toBe('cardio');
+  expect(createSession(store, store.getProgramme('push')!, 'exercise').type).toBe('cardio');
 });
 
 it('library: exercises grouped by muscle group in the standard order, alphabetical within', async () => {

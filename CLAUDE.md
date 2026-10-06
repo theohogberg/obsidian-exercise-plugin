@@ -21,14 +21,14 @@ An Obsidian plugin for logging gym workouts, modelled on the iPhone app RepCount
 
 ## Session note format
 
-Folder from settings (default `Gym/Sessions`), filename `YYYY-MM-DD <programme name>.md` (`workout` for empty sessions; characters Obsidian forbids are stripped; ` 1`, ` 2`… on collisions). Set lines use a fixed `<weight><unit> × <reps>` format so they can be parsed back later. `start`/`end` are local `YYYY-MM-DDTHH:mm`, which Obsidian shows as Date & time properties; `end` is when Finish was pressed (`session.finishedAt`).
+Folder from settings (default `Gym/Sessions`), filename `YYYY-MM-DD <programme name>.md` (`workout` for empty sessions; characters Obsidian forbids are stripped; ` 1`, ` 2`… on collisions). Set lines use a fixed `<weight><unit> × <reps>` format so they can be parsed back later. `start`/`end` are local `YYYY-MM-DDTHH:mm`, which Obsidian shows as Date & time properties; `end` is when Finish was pressed (`session.finishedAt`). `type` is the session type (`SESSION_TYPES` in `types.ts`: resistance training, cardio): set on the programme in the programme editor and copied to sessions started from it; empty sessions choose it in the workout tab. Programmes and sessions from before types existed count as resistance training.
 
 ```markdown
 ---
 date: 2026-10-04
 start: 2026-10-04T09:30
 end: 2026-10-04T10:45
-type: workout
+type: resistance training
 programme: "Push day"
 muscles: [chest, triceps]
 ---

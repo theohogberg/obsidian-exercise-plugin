@@ -5,7 +5,7 @@ import { ExerciseInfoModal } from './exerciseInfoModal';
 import { ProgrammeEditorModal } from './programmeModal';
 import { buildSessionExercise, finishSession } from './session';
 import { primeRestAlert, restOverAlert } from './restAlert';
-import { Session, SessionExercise } from './types';
+import { Session, SessionExercise, SESSION_TYPES, SessionType } from './types';
 
 export const VIEW_TYPE_SESSION = 'gym-session';
 
@@ -156,6 +156,15 @@ export class SessionView extends ItemView {
 
     el.createEl('h2', { text: session.programmeName || 'Workout' });
     el.createDiv({ cls: 'gym-session-meta', text: `Started ${moment(session.startedAt).format('ddd D MMM, HH:mm')}` });
+    // Programme sessions take their type from the programme; empty sessions choose here
+    if (!session.programmeId) {
+      const typeRow = el.createDiv('gym-session-type');
+      typeRow.createSpan({ text: 'Type' });
+      const type = typeRow.createEl('select', 'dropdown');
+      SESSION_TYPES.forEach(t => { type.createEl('option', { value: t, text: t.charAt(0).toUpperCase() + t.slice(1) }); });
+      type.value = session.type ?? 'resistance training';
+      type.addEventListener('change', () => { session.type = type.value as SessionType; this.persist(); });
+    }
     this.renderRest(el);
 
     if (session.exercises.length === 0) {

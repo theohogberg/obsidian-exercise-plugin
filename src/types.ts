@@ -1,8 +1,12 @@
 export const MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'biceps', 'legs', 'core', 'triceps'] as const;
 export const EQUIPMENT_TYPES = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight', 'other'] as const;
 
+// Written as `type:` in the session note's front matter
+export const SESSION_TYPES = ['resistance training', 'cardio'] as const;
+
 export type MuscleGroup = typeof MUSCLE_GROUPS[number];
 export type Equipment = typeof EQUIPMENT_TYPES[number];
+export type SessionType = typeof SESSION_TYPES[number];
 export type WeightUnit = 'kg' | 'lbs';
 export type PrefillFrom = 'exercise' | 'programme';
 
@@ -33,6 +37,7 @@ export interface ProgrammeExercise {
 export interface Programme {
   id: string;
   name: string;
+  type?: SessionType;             // sessions started from it get this type; missing = resistance training
   exercises: ProgrammeExercise[]; // in training order
 }
 
@@ -54,6 +59,7 @@ export interface Session {
   finishedAt?: string;            // ISO timestamp, set when the session is finished
   programmeId: string | null;     // null = empty session
   programmeName: string;
+  type?: SessionType;             // missing in sessions started before types existed: resistance training
   exercises: SessionExercise[];
   notes: string;
 }

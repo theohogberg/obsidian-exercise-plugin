@@ -34,7 +34,7 @@ describe('session note', () => {
       'date: 2026-10-04',
       'start: 2026-10-04T09:30',
       'end: 2026-10-04T10:45',
-      'type: workout',
+      'type: resistance training',
       'programme: "Push day"',
       'muscles: [chest, triceps]',
       '---',
@@ -63,7 +63,9 @@ describe('session note', () => {
     // 23:30 local on the 4th, whatever the machine's time zone
     session.startedAt = new Date(2026, 9, 4, 23, 30).toISOString();
     session.exercises.push({ exerciseId: 'default-plank', name: 'Plank', sets: [{ weight: 0, reps: 60 }], notes: '' });
+    session.type = 'cardio';
     const note = buildSessionNote(store, testSettings({ weightUnit: 'lbs' }), session);
+    expect(note).toContain('type: cardio');
     expect(note).toContain('date: 2026-10-04');
     expect(note).toContain('# Workout — 2026-10-04');
     expect(note).not.toContain('programme:');

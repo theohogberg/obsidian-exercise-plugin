@@ -21,7 +21,7 @@ Click the dumbbell icon in the ribbon, or run **Open workouts** from the command
 
 - **Start session**: choose a programme (each shows its exercises and when you last did it) and press **Start**.
 - **Start empty session**: start without a programme and add exercises as you go.
-- **Design programme**: create a programme: pick exercises, put them in order, and set sets and reps.
+- **Design programme**: create a programme: give it a type (resistance training or cardio), pick exercises, put them in order, and set sets and reps. Sessions take their type from the programme; for an empty session you choose it in the workout tab. It's written to the note's `type` property.
 - **Edit programme**: pick a programme and change its exercises, order, sets or reps.
 
 ### During a workout
@@ -49,7 +49,7 @@ Deleting an exercise removes it from every programme and deletes its history; yo
 date: 2026-10-04
 start: 2026-10-04T09:30
 end: 2026-10-04T10:45
-type: workout
+type: resistance training
 programme: "Push day"
 muscles: [chest, triceps]
 ---
