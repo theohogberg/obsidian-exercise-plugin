@@ -11,7 +11,7 @@ Works on desktop and mobile; requires Obsidian 1.7.2 or newer.
 - **Sessions prefilled from history**: weights and reps come from the last time you did each exercise.
 - **Rest timer** with a sound, a banner and vibration when the rest is over.
 - **Session notes** with front matter (date, start and end time, programme, muscles) and one line per set, easy to search or query.
-- **Nothing lost mid-workout**: progress is saved continuously and the workout reopens after Obsidian restarts.
+- **Nothing lost mid-workout**: progress is saved continuously and the unfinished workout is still there when you open the Workouts tab after Obsidian restarts.
 
 ## Using it
 
